@@ -17,6 +17,7 @@ This project aims to segment customers into meaningful groups using clustering t
 ## 3. Technologies Used
 - **Programming Language:** Python
 - **Libraries:** Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
+- **Web Framework:** Streamlit
 - **Tools:** Jupyter Notebook / Google Colab (Code is provided as Python scripts as well)
 
 ## 4. Dataset
@@ -30,14 +31,9 @@ The dataset contains the following features:
 
 *(A mock dataset can be generated using `generate_data.py` if not provided.)*
 
-## 5. System Modules and Methodology
-1. **Data Collection:** Loading data from CSV.
-2. **Data Preprocessing:** Handling missing values, encoding categorical data (`Gender`), and scaling.
-3. **Feature Selection:** Selecting `Annual_Income` and `Spending_Score` for segmentation.
-4. **Clustering Algorithm (Elbow Method):** Finding the optimal value of K (number of clusters).
-5. **Model Training:** Training the K-Means model.
-6. **Cluster Visualization:** Visualizing clusters on a scatter plot.
-7. **Analysis & Interpretation:** Deriving business insights based on the formed clusters.
+## 5. Web Application
+This project has been transformed into a fully interactive web application using **Streamlit**. 
+Users can upload their own datasets, select features, choose the number of clusters interactively, and immediately see the results and business insights.
 
 ## 6. How to Run Locally
 
@@ -47,7 +43,13 @@ Make sure you have Python installed. Install the required dependencies:
 pip install -r requirements.txt
 ```
 
-### Steps to Execute
+### Option A: Run the Web Dashboard
+```bash
+streamlit run app.py
+```
+This will open a new tab in your default web browser containing the interactive Customer Segmentation Dashboard.
+
+### Option B: Command-Line Scripts
 1. **Generate Dataset (if needed):**
    ```bash
    python generate_data.py
@@ -58,29 +60,41 @@ pip install -r requirements.txt
    ```bash
    python customer_segmentation.py
    ```
-   This script will:
-   - Perform the analysis.
-   - Save the Elbow Method plot as `elbow_method.png`.
-   - Save the Cluster Visualization as `cluster_visualization.png`.
-   - Save the segmented data as `segmented_customers.csv`.
-   - Print business insights to the console.
 
-### Running in Jupyter Notebook / Google Colab
-You can simply copy the contents of `customer_segmentation.py` into a new Google Colab notebook cell or local Jupyter Notebook, upload `dataset.csv`, and run the cell.
-*(Alternatively, you can convert the `.py` to `.ipynb` using tools like `pweave` or `jupytext`.)*
+## 7. Uploading to GitHub & Deploying Live
 
-## 7. Uploading to GitHub
+To publish this project on your GitHub account and host it for free:
 
-To publish this project on your GitHub account, follow these steps:
-
-1. Log into your [GitHub account](https://github.com/) and create a new repository. Name it `customer-segmentation`.
+1. Log into your [GitHub account](https://github.com/) and create a new public repository named `customer-segmentation`.
 2. Open your terminal/command prompt, navigate to the project folder, and run:
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: Customer Segmentation using K-Means"
+   git commit -m "Initial commit: Customer Segmentation Web App"
    git branch -M main
    git remote add origin https://github.com/YOUR_USERNAME/customer-segmentation.git
+   ```bash
    git push -u origin main
    ```
-*(Replace `YOUR_USERNAME` with your actual GitHub username).*
+3. **Deploy the Web App:** 
+   Go to [Streamlit Community Cloud](https://streamlit.io/cloud), log in with your GitHub account, click "New App", select your `customer-segmentation` repository, and set the Main file path to `app.py`. Click "Deploy"! You will receive a live web link that anyone can visit.
+
+## 8. Advantages
+- Better customer understanding
+- Targeted marketing strategies
+- Increased profit and efficiency
+- Personalized services
+
+## 9. Limitations
+- Requires proper selection of K (number of clusters)
+- Sensitive to outliers
+- Results highly depend on data quality
+
+## 10. Future Enhancements
+- Use advanced clustering algorithms (e.g., DBSCAN, Hierarchical Clustering)
+- Implement real-time customer segmentation
+- Integration with external CRM systems
+- Incorporate AI-based product recommendation systems based on cluster labels
+
+## 11. Conclusion
+Customer segmentation is a powerful tool that helps businesses identify their most valuable customers, improve targeted marketing strategies, and make data-driven decisions. Implementing clustering techniques like K-Means provides an efficient, scalable, and automated solution to customer management.
